@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Las cartas de la memoria: un duelo de memoria con cartas de poker y bonus de joker." />
+    <title>Las cartas de la memoria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Las cartas de la memoria, inicio">
+          <span class="brand-mark" aria-hidden="true"><span>♠</span><span>♥</span></span>
+          <span>LAS CARTAS<br /><strong>DE LA MEMORIA</strong></span>
+        </a>
+        <div class="round-label"><span class="live-dot"></span> PARTIDA LOCAL <span class="round-divider"></span> RONDA <strong id="round-number">01</strong></div>
+        <button class="icon-button" id="new-game-top" type="button" title="Nueva partida" aria-label="Nueva partida">↻</button>
+      </header>
+
+      <section class="intro" id="top">
+        <div>
+          <p class="eyebrow">RECUERDA. ARRIESGA. GANA.</p>
+          <h1>¿Quién tiene<br /><em>mejor memoria?</em></h1>
+          <p class="intro-copy">Encuentra las parejas, mantén el turno y atrapa un joker para desbloquear el bonus de la baraja.</p>
+        </div>
+        <div class="rule-note"><span class="rule-number">+50</span><span>bonus por<br /><strong>encontrar un joker</strong></span></div>
+      </section>
+
+      <section class="game-layout" aria-label="Partida de memoria">
+        <aside class="sidebar">
+          <div class="panel turn-panel">
+            <div class="panel-label">TURNO ACTUAL</div>
+            <div class="active-player"><span class="player-dot coral"></span><strong id="current-player-name">LUCÍA</strong><span class="turn-arrow">→</span></div>
+            <p id="turn-message">Encuentra una pareja para continuar</p>
+          </div>
+
+          <div class="panel score-panel">
+            <div class="panel-heading"><span class="panel-label">MARCADOR</span><span class="players-count"><span class="mini-dot"></span> <span id="player-count">3</span> JUGADORES</span></div>
+            <div id="score-list" class="score-list"></div>
+          </div>
+
+          <div class="panel setup-panel">
+            <div class="panel-label">NOMBRES DE JUGADORES</div>
+            <div class="name-fields">
+              <label><span class="player-dot coral"></span><input id="name-0" value="Lucía" maxlength="12" /></label>
+              <label><span class="player-dot yellow"></span><input id="name-1" value="Mateo" maxlength="12" /></label>
+              <label><span class="player-dot blue"></span><input id="name-2" value="Sofía" maxlength="12" /></label>
+            </div>
+            <div class="player-actions"><button id="remove-player" type="button">− QUITAR</button><button id="add-player" type="button">+ AÑADIR</button></div>
+          </div>
+
+          <div class="panel info-panel">
+            <div class="panel-label">CÓMO JUGAR</div>
+            <ol>
+              <li>Voltea dos cartas para buscar una pareja.</li>
+              <li>Si aciertas, mantienes el turno.</li>
+              <li>Encuentra un joker y suma <strong>50 puntos extra.</strong></li>
+            </ol>
+          </div>
+          <button class="new-game-button" id="new-game" type="button"><span>↻</span> NUEVA PARTIDA</button>
+        </aside>
+
+        <div class="board-area">
+          <div class="board-toolbar"><span id="progress-label">0 / 10 PAREJAS ENCONTRADAS</span><span class="timer"><span class="timer-icon">◷</span> <span id="timer">00:00</span></span></div>
+          <div class="board" id="board" aria-label="Tablero de cartas"></div>
+          <div class="board-footer"><span><span class="legend-card joker-legend">★</span> <strong>JOKER</strong> = +50 PUNTOS</span><span>MEMORIA <span class="footer-heart">♥</span> RIESGO</span></div>
+        </div>
+      </section>
+
+      <div class="win-modal" id="win-modal" hidden>
+        <div class="modal-card"><span class="modal-sparkle">✦</span><p class="eyebrow">PARTIDA TERMINADA</p><h2 id="winner-title">¡LUCÍA GANA!</h2><p id="winner-copy"></p><button class="new-game-button" id="play-again" type="button"><span>↻</span> JUGAR DE NUEVO</button></div>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
